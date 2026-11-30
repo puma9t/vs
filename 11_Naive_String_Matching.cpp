@@ -1,5 +1,4 @@
-// DAA Lab Assignment 12 - Naive String Matching
-// Time: O(n * m), Space: O(1)
+
 #include <iostream>
 #include <string>
 using namespace std;
