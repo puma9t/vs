@@ -1,13 +1,16 @@
-// DAA Lab Assignment 6 - Fractional Knapsack (Greedy)
+
 #include <iostream>
-#include <iomanip>
+#include <algorithm>
 using namespace std;
 
 struct Item {
-    int value;
-    int weight;
+    int value, weight;
     double ratio;
 };
+
+bool compare(Item a, Item b) {
+    return a.ratio > b.ratio;
+}
 
 int main() {
     Item items[3] = {
@@ -17,53 +20,113 @@ int main() {
     };
 
     int capacity = 50;
-    double maxValue = 0.0;
+    double totalValue = 0;
 
-    // Step 1: Calculate value-to-weight ratio
+    cout << "Value-to-Weight Ratios:\n";
+
     for (int i = 0; i < 3; i++) {
-        items[i].ratio = (double)items[i].value / items[i].weight;
-    }
+        items[i].ratio =
+            (double)items[i].value / items[i].weight;
 
-    // Step 2: Sort items in descending order of ratio (Bubble Sort)
-    for (int i = 0; i < 2; i++) {
-        for (int j = i + 1; j < 3; j++) {
-            if (items[i].ratio < items[j].ratio) {
-                Item temp = items[i];
-                items[i] = items[j];
-                items[j] = temp;
-            }
-        }
-    }
-
-    cout << "Items after sorting by Value/Weight Ratio:\n";
-    cout << "Value\tWeight\tRatio\n";
-    for (int i = 0; i < 3; i++) {
-        cout << items[i].value << "\t"
-             << items[i].weight << "\t"
-             << fixed << setprecision(2)
+        cout << "Item " << i + 1 << ": "
              << items[i].ratio << endl;
     }
 
-    // Step 3 & 4: Select items greedily
+    sort(items, items + 3, compare);
+
+    cout << "\nItems after sorting:\n";
+
     for (int i = 0; i < 3; i++) {
-        if (capacity >= items[i].weight) {
+        cout << "Value: " << items[i].value
+             << ", Weight: " << items[i].weight
+             << ", Ratio: " << items[i].ratio << endl;
+    }
+
+    cout << "\nSelected Items:\n";
+
+    for (int i = 0; i < 3; i++) {
+        if (capacity == 0)
+            break;
+
+        if (items[i].weight <= capacity) {
             capacity -= items[i].weight;
-            maxValue += items[i].value;
-            cout << "\nTook full item (Value = " << items[i].value
-                 << ", Weight = " << items[i].weight << ")";
-        } else {
-            double fraction = (double)capacity / items[i].weight;
-            maxValue += items[i].value * fraction;
-            cout << "\nTook " << fixed << setprecision(2) << fraction
-                 << " fraction of item (Value = " << items[i].value
-                 << ", Weight = " << items[i].weight << ")";
+            totalValue += items[i].value;
+
+            cout << "Full item selected: Value = "
+                 << items[i].value << endl;
+        }
+        else {
+            double fraction =
+                (double)capacity / items[i].weight;
+
+            totalValue += items[i].value * fraction;
+
+            cout << "Fraction selected: "
+                 << fraction * 100
+                 << "% of item, Value = "
+                 << items[i].value * fraction << endl;
+
+            capacity = 0;
+        }
+    }
+
+    cout << "\nMaximum value = " << totalValue << endl;
+    cout << "Time Complexity = O(n log n)" << endl;
+
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Item
+{
+    int profit, weight;
+    double ratio;
+};
+
+bool compare(Item a, Item b)
+{
+    return a.ratio > b.ratio;
+}
+
+int main()
+{
+    int n = 3;
+    int capacity = 50;
+
+    Item arr[3] = {
+        {60, 10, 0},
+        {100, 20, 0},
+        {120, 30, 0}
+    };
+
+    for (int i = 0; i < n; i++)
+        arr[i].ratio = (double)arr[i].profit / arr[i].weight;
+
+    sort(arr, arr + n, compare);
+
+    double totalProfit = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (capacity >= arr[i].weight)
+        {
+            totalProfit += arr[i].profit;
+            capacity -= arr[i].weight;
+        }
+        else
+        {
+            totalProfit += arr[i].ratio * capacity;
+            capacity = 0;
             break;
         }
     }
 
-    // Step 5: Display maximum value
-    cout << "\n\nMaximum value in knapsack = "
-         << fixed << setprecision(2) << maxValue << endl;
+    cout << "Maximum Profit = " << totalProfit;
 
     return 0;
 }
