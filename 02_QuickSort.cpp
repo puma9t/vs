@@ -1,69 +1,83 @@
-// DAA Lab Assignment 1 & 2 - Quick Sort (last element as pivot)
+
 #include <iostream>
 using namespace std;
 
-int swaps = 0;
-int comparisons = 0;
-
-int partition(int arr[], int low, int high)
+void merge(int arr[], int low, int mid, int high)
 {
-    int pivot = arr[high];
-    int i = low - 1;
+    int i = low;
+    int j = mid + 1;
+    int k = 0;
 
-    for (int j = low; j < high; j++)
+    int temp[100];
+
+    while (i <= mid && j <= high)
     {
-        comparisons++;
-
-        if (arr[j] <= pivot)
+        if (arr[i] <= arr[j])
         {
+            temp[k] = arr[i];
             i++;
-            swap(arr[i], arr[j]);
-            swaps++;
         }
+        else
+        {
+            temp[k] = arr[j];
+            j++;
+        }
+        k++;
     }
 
-    swap(arr[i + 1], arr[high]);
-    swaps++;
+    while (i <= mid)
+    {
+        temp[k] = arr[i];
+        i++;
+        k++;
+    }
 
-    return i + 1;
+    while (j <= high)
+    {
+        temp[k] = arr[j];
+        j++;
+        k++;
+    }
+
+    for (i = low, k = 0; i <= high; i++, k++)
+    {
+        arr[i] = temp[k];
+    }
 }
 
-void quickSort(int arr[], int low, int high, int n)
+void mergeSort(int arr[], int low, int high)
 {
     if (low < high)
     {
-        int p = partition(arr, low, high);
+        int mid = (low + high) / 2;
 
-        for (int i = 0; i < n; i++)
-            cout << arr[i] << " ";
+        mergeSort(arr, low, mid);
+        mergeSort(arr, mid + 1, high);
 
-        cout << endl;
-
-        quickSort(arr, low, p - 1, n);
-        quickSort(arr, p + 1, high, n);
+        merge(arr, low, mid, high);
     }
 }
 
 int main()
 {
-    int arr[] = {24, 9, 29, 14, 19, 27, 29};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    int n, arr[100];
 
-    cout << "Original array: ";
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter array elements: ";
     for (int i = 0; i < n; i++)
-        cout << arr[i] << " ";
+    {
+        cin >> arr[i];
+    }
 
-    cout << endl;
-
-    quickSort(arr, 0, n - 1, n);
+    mergeSort(arr, 0, n - 1);
 
     cout << "Sorted array: ";
     for (int i = 0; i < n; i++)
+    {
         cout << arr[i] << " ";
-
-    cout << endl;
-    cout << "Total swaps: " << swaps << endl;
-    cout << "Total comparisons: " << comparisons << endl;
+    }
 
     return 0;
 }
