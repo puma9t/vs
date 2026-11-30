@@ -1,4 +1,4 @@
-// Subset Sum using Backtracking (with pruning)
+
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -8,13 +8,8 @@ int n, target, solutions = 0;
 
 vector<int> a, subset;
 
-// i = current index
-// sum = sum of selected elements
-// remaining = sum of remaining elements
-
 void subsetSum(int i, int sum, int remaining)
 {
-    // Solution found
     if (sum == target)
     {
         cout << "{ ";
@@ -30,7 +25,6 @@ void subsetSum(int i, int sum, int remaining)
         return;
     }
 
-    // Bounding conditions (pruning)
     if (i == n)
         return;
 
@@ -40,18 +34,13 @@ void subsetSum(int i, int sum, int remaining)
     if (sum + remaining < target)
         return;
 
-    // Branch 1: Include current element
     subset.push_back(a[i]);
 
-    subsetSum(i + 1, sum + a[i],
-              remaining - a[i]);
+    subsetSum(i + 1, sum + a[i], remaining - a[i]);
 
-    // Backtracking
     subset.pop_back();
 
-    // Branch 2: Exclude current element
-    subsetSum(i + 1, sum,
-              remaining - a[i]);
+    subsetSum(i + 1, sum, remaining - a[i]);
 }
 
 int main()
@@ -80,8 +69,7 @@ int main()
         total += x;
     }
 
-    cout << "\nSubsets with sum "
-         << target << ":\n";
+    cout << "\nSubsets with sum " << target << ":\n";
 
     subsetSum(0, 0, total);
 
