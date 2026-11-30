@@ -1,118 +1,83 @@
-// DAA Lab Assignment 1 & 2 - Merge Sort
+
 #include <iostream>
 using namespace std;
 
-int comparisons = 0;
-int operation = 1;
-
-void merge(int arr[], int left, int mid, int right)
+void merge(int arr[], int low, int mid, int high)
 {
-    int n1 = mid - left + 1;
-    int n2 = right - mid;
+    int i = low;
+    int j = mid + 1;
+    int k = 0;
 
-    int L[n1], R[n2];
+    int temp[100];
 
-    for (int i = 0; i < n1; i++)
-        L[i] = arr[left + i];
-
-    for (int j = 0; j < n2; j++)
-        R[j] = arr[mid + 1 + j];
-
-    cout << "Merge: [";
-    for (int i = 0; i < n1; i++)
-        cout << L[i] << (i < n1 - 1 ? ", " : "");
-    cout << "] and [";
-    for (int j = 0; j < n2; j++)
-        cout << R[j] << (j < n2 - 1 ? ", " : "");
-    cout << "]" << endl;
-
-    int i = 0, j = 0, k = left;
-
-    while (i < n1 && j < n2)
+    while (i <= mid && j <= high)
     {
-        comparisons++;
-
-        if (L[i] <= R[j])
+        if (arr[i] <= arr[j])
         {
-            arr[k] = L[i];
+            temp[k] = arr[i];
             i++;
         }
         else
         {
-            arr[k] = R[j];
+            temp[k] = arr[j];
             j++;
         }
         k++;
     }
 
-    while (i < n1)
+    while (i <= mid)
     {
-        arr[k] = L[i];
+        temp[k] = arr[i];
         i++;
         k++;
     }
 
-    while (j < n2)
+    while (j <= high)
     {
-        arr[k] = R[j];
+        temp[k] = arr[j];
         j++;
         k++;
     }
 
-    cout << "Result: [";
-    for (int x = left; x <= right; x++)
-        cout << arr[x] << (x < right ? ", " : "");
-    cout << "]" << endl << endl;
+    for (i = low, k = 0; i <= high; i++, k++)
+    {
+        arr[i] = temp[k];
+    }
 }
 
-void mergeSort(int arr[], int left, int right)
+void mergeSort(int arr[], int low, int high)
 {
-    if (left >= right)
-        return;
+    if (low < high)
+    {
+        int mid = (low + high) / 2;
 
-    int mid = left + (right - left) / 2;
-    cout << "Split " << operation++ << ": [";
-    for (int i = left; i <= right; i++)
-        cout << arr[i] << (i < right ? ", " : "");
-    cout << "] -> [";
+        mergeSort(arr, low, mid);
+        mergeSort(arr, mid + 1, high);
 
-    for (int i = left; i <= mid; i++)
-        cout << arr[i] << (i < mid ? ", " : "");
-
-    cout << "] and [";
-
-    for (int i = mid + 1; i <= right; i++)
-        cout << arr[i] << (i < right ? ", " : "");
-
-    cout << "]" << endl;
-
-    mergeSort(arr, left, mid);
-    mergeSort(arr, mid + 1, right);
-
-    merge(arr, left, mid, right);
+        merge(arr, low, mid, high);
+    }
 }
 
 int main()
 {
-    int arr[] = {38, 27, 43, 3, 9, 82, 10};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    int n, arr[100];
 
-    cout << "Initial Array: [38, 27, 43, 3, 9, 82, 10]" << endl << endl;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter array elements: ";
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
 
     mergeSort(arr, 0, n - 1);
 
-    cout << "Sorted Array: [";
+    cout << "Sorted array: ";
     for (int i = 0; i < n; i++)
-        cout << arr[i] << (i < n - 1 ? ", " : "");
-    cout << "]" << endl;
-
-    cout << "Total Comparisons: " << comparisons << endl << endl;
-    cout << "Recurrence: T(n) = 2T(n/2) + n" << endl;
-    cout << "Solution: T(n) = Theta(n log n)" << endl;
-    cout << "Best Case: Theta(n log n)" << endl;
-    cout << "Average Case: Theta(n log n)" << endl;
-    cout << "Worst Case: Theta(n log n)" << endl;
-    cout << "Space Complexity: O(n) auxiliary + O(log n) stack" << endl;
+    {
+        cout << arr[i] << " ";
+    }
 
     return 0;
 }
