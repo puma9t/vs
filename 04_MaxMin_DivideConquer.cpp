@@ -1,89 +1,66 @@
+
 #include <iostream>
 using namespace std;
-int comparisons = 0;
-// Structure to store minimum and maximum
+
 struct MinMax
 {
-    int min;
-    int max;
+    int min, max;
 };
-// Divide and Conquer function
-MinMax findMinMax(int A[], int low, int high)
+
+MinMax findMinMax(int arr[], int low, int high)
 {
-    MinMax result, leftResult, rightResult;
-    // Case 1: Only one element
+    MinMax result, left, right;
+
     if (low == high)
     {
-        result.min = A[low];
-        result.max = A[low];
-        cout << "Single element: " << A[low] << endl;
+        result.min = arr[low];
+        result.max = arr[low];
         return result;
     }
-    // Case 2: Two elements
+
     if (high == low + 1)
     {
-        comparisons++;
-        cout << "Compare: " << A[low]
-             << " and " << A[high] << endl;
-        if (A[low] < A[high])
+        if (arr[low] < arr[high])
         {
-            result.min = A[low];
-            result.max = A[high];
+            result.min = arr[low];
+            result.max = arr[high];
         }
         else
         {
-            result.min = A[high];
-            result.max = A[low];
+            result.min = arr[high];
+            result.max = arr[low];
         }
         return result;
     }
-    // Divide the array into two halves
-    int mid = low + (high - low) / 2;
-    cout << "Divide: [";
-    for (int i = low; i <= mid; i++)
-        cout << A[i] << " ";
-    cout << "] and [";
-    for (int i = mid + 1; i <= high; i++)
-        cout << A[i] << " ";
-    cout << "]" << endl;
-    // Find min and max in left half
-    leftResult = findMinMax(A, low, mid);
-    // Find min and max in right half
-    rightResult = findMinMax(A, mid + 1, high);
-    // Compare minimum values
-    comparisons++;
-    if (leftResult.min < rightResult.min)
-        result.min = leftResult.min;
-    else
-        result.min = rightResult.min;
-    // Compare maximum values
-    comparisons++;
-    if (leftResult.max > rightResult.max)
-        result.max = leftResult.max;
-    else
-        result.max = rightResult.max;
-    cout << "Combine: Min = " << result.min
-         << ", Max = " << result.max << endl;
+
+    int mid = (low + high) / 2;
+
+    left = findMinMax(arr, low, mid);
+    right = findMinMax(arr, mid + 1, high);
+
+    result.min = (left.min < right.min) ? left.min : right.min;
+    result.max = (left.max > right.max) ? left.max : right.max;
+
     return result;
 }
+
 int main()
 {
-    int A[] = {70, 250, 50, 80, 140, 12, 14};
-    int n = sizeof(A) / sizeof(A[0]);
-    cout << "Original Array: [ ";
+    int n, arr[100];
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter array elements: ";
     for (int i = 0; i < n; i++)
-        cout << A[i] << " ";
-    cout << "]" << endl
-         << endl;
-    // Find minimum and maximum
-    MinMax result = findMinMax(A, 0, n - 1);
-    cout << endl;
-    cout << "Maximum = " << result.max << endl;
-    cout << "Minimum = " << result.min << endl;
-    cout << "Total Comparisons = "
-         << comparisons << endl;
-    cout << "Straightforward Scan Comparisons = "
-         << 2 * (n - 1) << endl;
+    {
+        cin >> arr[i];
+    }
+
+    MinMax result = findMinMax(arr, 0, n - 1);
+
+    cout << "Minimum element: " << result.min << endl;
+    cout << "Maximum element: " << result.max << endl;
+
     return 0;
 }
-
